@@ -1,0 +1,15 @@
+{
+"type": "FeatureCollection",
+"name": "Food & Dining",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "id": 1, "Type": "Jollibee" }, "geometry": { "type": "Point", "coordinates": [ 124.847098642808845, 11.20657365816073 ] } },
+{ "type": "Feature", "properties": { "id": 2, "Type": "Andoks" }, "geometry": { "type": "Point", "coordinates": [ 124.846835921188912, 11.206656877736288 ] } },
+{ "type": "Feature", "properties": { "id": 3, "Type": "Mcdonalds" }, "geometry": { "type": "Point", "coordinates": [ 124.850613912817039, 11.205830049922596 ] } },
+{ "type": "Feature", "properties": { "id": 4, "Type": "Reggie's Cuisine" }, "geometry": { "type": "Point", "coordinates": [ 124.845500419621018, 11.207137403204188 ] } },
+{ "type": "Feature", "properties": { "id": 5, "Type": "Agarun" }, "geometry": { "type": "Point", "coordinates": [ 124.84194409936002, 11.208608504141594 ] } },
+{ "type": "Feature", "properties": { "id": 6, "Type": "K.ape Cafe & Bistro" }, "geometry": { "type": "Point", "coordinates": [ 124.844686256267948, 11.207694435917684 ] } },
+{ "type": "Feature", "properties": { "id": 7, "Type": "Mauro Cafe" }, "geometry": { "type": "Point", "coordinates": [ 124.848051008681594, 11.206532719489788 ] } },
+{ "type": "Feature", "properties": { "id": 8, "Type": "7-11" }, "geometry": { "type": "Point", "coordinates": [ 124.846744700000000, 11.206713900000000 ] } }
+]
+}

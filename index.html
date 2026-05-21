@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Facility Locator</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo-container">
+        <img src="assets/img/lgu_alangalang.png" alt="LNU Logo" class="logo" onerror="this.src='https://via.placeholder.com/45';">
+        <img src="assets/img/lovely.png" alt="LNU Logo" class="logo" onerror="this.src='https://via.placeholder.com/45';">
+        <div class="brand-text">
+            <h1>Community Facility Locator</h1>
+            <p>Alangalang, Leyte, Eastern Visayas, Philippines</p>
+        </div>
+    </div>
+</header>
+
+<div class="wrapper">
+    <aside id="app-sidebar" class="sidebar">
+        <div class="search-container">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="facility-search" placeholder="Search...">
+            <i class="fa-solid fa-xmark clear-icon hidden" id="clear-search" title="Clear search"></i>
+        </div>
+        <div id="layer-control-panel"></div>
+    </aside>
+
+    <main id="map-container">
+        <div class="map-action-controls" id="map-action-controls">
+            <button id="map-actions-toggle" class="map-actions-toggle" title="Open actions">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="map-actions-list hidden" id="map-actions-list">
+                <a id="nav-home" class="nav-item" title="Home">
+                    <i class="fa-solid fa-house"></i>
+                </a>
+                <a id="nav-legend" href="#" class="nav-item" title="Legend">
+                    <i class="fa-solid fa-location-dot legend-action-icon"></i>
+                </a>
+                <a id="nav-map" class="nav-item" title="Toggle Map Only View">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                </a>
+                <a id="nav-about" href="#" class="nav-item" title="About Us">
+                    <i class="fa-solid fa-circle-info"></i>
+                </a>
+            </div>
+        </div>
+        <div class="map-zoom-controls">
+            <button id="btn-zoom-in" title="Zoom In"><i class="fa-solid fa-plus"></i></button>
+            <button id="btn-zoom-out" title="Zoom Out"><i class="fa-solid fa-minus"></i></button>
+        </div>
+        <div id="about-panel" class="about-panel hidden">
+            <div class="about-header">
+                <h4><i class="fa-solid fa-circle-info"></i>ABOUT US</h4>
+                <button id="close-about" class="close-about" aria-label="Close About panel">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="about-body">
+                <p>Welcome to the Community Facility Locator. Use the map to explore local services, institutions, and landmarks across Alangalang.</p>
+                <p>Toggle categories in the legend, search facilities, and click any location to zoom in for details.</p>
+                <ul class="about-list">
+                    <li>Education, healthcare, food, retail, infrastructure, and landmarks all in one view.</li>
+                    <li>Designed for residents, visitors, and local planners.</li>
+                    <li>Quickly find community facilities with a simple click.</li>
+                </ul>
+            </div>
+        </div>
+        <div id="map"></div>
+    </main>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="assets/js/app.js"></script>
+
+</body>
+</html>

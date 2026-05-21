@@ -1,0 +1,10 @@
+{
+"type": "FeatureCollection",
+"name": "Medical & Healthcare",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "id": 1, "Type": "Rural Health Unit" }, "geometry": { "type": "Point", "coordinates": [ 124.846332371417532, 11.20755081553758 ] } },
+{ "type": "Feature", "properties": { "id": 2, "Type": "EYV Medical Infirmary" }, "geometry": { "type": "Point", "coordinates": [ 124.841997464688916, 11.208887690335805 ] } },
+{ "type": "Feature", "properties": { "id": 3, "Type": "Jaya's Medical Center" }, "geometry": { "type": "Point", "coordinates": [ 124.850906737955995, 11.205796493549093 ] } }
+]
+}

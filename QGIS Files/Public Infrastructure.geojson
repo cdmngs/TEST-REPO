@@ -1,0 +1,19 @@
+{
+"type": "FeatureCollection",
+"name": "Public Infrastructure",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "id": 1, "Type": "Tennis Court" }, "geometry": { "type": "Point", "coordinates": [ 124.845909553810174, 11.20674143953851 ] } },
+{ "type": "Feature", "properties": { "id": 2, "Type": "Public Park" }, "geometry": { "type": "Point", "coordinates": [ 124.846008074417639, 11.206430037223988 ] } },
+{ "type": "Feature", "properties": { "id": 3, "Type": "Police Office" }, "geometry": { "type": "Point", "coordinates": [ 124.847042540796053, 11.207230018356197 ] } },
+{ "type": "Feature", "properties": { "id": 4, "Type": "Auditorium" }, "geometry": { "type": "Point", "coordinates": [ 124.846062808088462, 11.207621954613243 ] } },
+{ "type": "Feature", "properties": { "id": 5, "Type": "Municipal Hall" }, "geometry": { "type": "Point", "coordinates": [ 124.846820869429223, 11.207256863322261 ] } },
+{ "type": "Feature", "properties": { "id": 6, "Type": "Library" }, "geometry": { "type": "Point", "coordinates": [ 124.846644353340878, 11.207321291230636 ] } },
+{ "type": "Feature", "properties": { "id": 7, "Type": "Public Market 1" }, "geometry": { "type": "Point", "coordinates": [ 124.847791023744591, 11.206036757097621 ] } },
+{ "type": "Feature", "properties": { "id": 8, "Type": "Public Market 2" }, "geometry": { "type": "Point", "coordinates": [ 124.847440728251371, 11.203518677812839 ] } },
+{ "type": "Feature", "properties": { "id": 9, "Type": "Cemetery" }, "geometry": { "type": "Point", "coordinates": [ 124.852175190776947, 11.205650187715007 ] } },
+{ "type": "Feature", "properties": { "id": 10, "Type": "New Cemetery" }, "geometry": { "type": "Point", "coordinates": [ 124.854922821052043, 11.203148212272989 ] } },
+{ "type": "Feature", "properties": { "id": 11, "Type": "Health Center" }, "geometry": { "type": "Point", "coordinates": [ 124.84631321463263, 11.207455515993654 ] } },
+{ "type": "Feature", "properties": { "id": 11, "Type": "Most Holy Trinity Parish" }, "geometry": { "type": "Point", "coordinates": [ 124.846036125424732, 11.205901860548868 ] } }
+]
+}
