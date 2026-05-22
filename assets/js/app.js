@@ -299,12 +299,20 @@ async function initializeAppSystem() {
                                            feature.properties.description || 
                                            `The ${locationName} provides specialized services and structural resources for the community.`;
 
+                // Category parameters mapped from current config execution context
+                const categoryIconClass = config.icon;
+                const categoryColor = config.color;
+
                 const popupContent = `
                     <div class="popup-body">
                         <div class="popup-main-content">
                             <img class="popup-img" src="${itemImagePath}" alt="${locationName}" loading="lazy" onerror="this.src='assets/img/lgu_alangalang.png';">
                             <div class="popup-text">
                                 <h4 class="popup-title">${locationName}</h4>
+                                <div class="popup-meta-category" style="color: ${categoryColor};">
+                                    <i class="fa-solid ${categoryIconClass} popup-category-icon"></i>
+                                    <span>${categoryName}</span>
+                                </div>
                                 <p class="popup-description">${facilityDescription}</p>
                             </div>
                         </div>
