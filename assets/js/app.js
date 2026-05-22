@@ -47,7 +47,50 @@ const strictImageMapping = {
     "EYV Medical Infirmary": "eyv.png",
     "NFA Rice Reserve": "nfa.png",
     "Clean Energy Gasoline Station": "clean energy.png",
-    "Carlosta Inn": "carlosta inn.png"
+    "Carlosta Inn": "carlosta inn.png",
+    "Most Holy Trinity Parish": "mhtp.png",
+};
+
+// All facilities temporarily mapped to use their logo images inside the 4:3 box
+const facilityImageMapping = {
+    "Puregold": "puregold.png",
+    "Jnf Mall": "jnf.png",
+    "Metro Supermarket": "metrosu.png",
+    "Mr. DIY": "mr diy.png",
+    "Alangalang National High School": "alangalang national.png",
+    "Alangalang 1 Central School": "alangalang central.png",
+    "M. Casaus Elementary School": "m casaus.png",
+    "Alangalang Night High School": "alangalang night.png",
+    "Alangalang Daycare Center": "day care.png",
+    "Holy Trinity College": "most holy trinity college.png",
+    "High School": "alangalang national.png",
+    "Jollibee": "jb.png",
+    "7-11": "7-11.png",
+    "Andok's": "andoks.png",
+    "Mcdonalds": "mcdo.png",
+    "McDonald's": "mcdo.png",
+    "Reggie's Cuisine": "cuisine.png",
+    "Agarun": "agarun.png",
+    "K.ape Cafe & Bistro": "bistro.png",
+    "Mauro Cafe": "mauro.png",
+    "Rural Health Unit": "059669", 
+    "EYV Medical Infirmary": "eyv.png",
+    "Jaya's Medical Center": "be123c", 
+    "Tennis Court": "f59e0b",
+    "Public Park": "10b981",
+    "Police Office": "3b82f6",
+    "Auditorium": "civic.png",
+    "Municipal Hall": "municipal.png",
+    "Library": "6366f1",
+    "Public Market 1": "f43f5e",
+    "Public Market 2": "d946ef",
+    "Cemetery": "475569",
+    "New Cemetery": "475569",
+    "Health Center": "ef4444",
+    "Most Holy Trinity Parish": "church.png",
+    "NFA Rice Reserve": "nfa.png",
+    "Clean Energy Gasoline Station": "clean energy.png",
+    "Carlosta Inn": "inn.png"
 };
 
 const customDescriptions = {
@@ -112,6 +155,16 @@ function getImagePath(locationName) {
         .replace(/[^a-z0-9 ]/g, ' ')
         .trim();
     return `assets/img/${safeName}.png`;
+}
+
+function getFacilityPicturePath(locationName) {
+    if (facilityImageMapping[locationName]) {
+        // If it points directly to an image asset format string
+        if (facilityImageMapping[locationName].includes('.')) {
+            return `assets/img/${facilityImageMapping[locationName]}`;
+        }
+    }
+    return getImagePath(locationName);
 }
 
 function createDynamicMarker(locationName, defaultColor) {
@@ -199,8 +252,13 @@ function updateMasterCheckboxState(categoryName) {
 
     if (checkedCount === 0) {
         masterToggle.checked = false;
-    } else {
+        masterToggle.indeterminate = false;
+    } else if (checkedCount === individualCheckboxes.length) {
         masterToggle.checked = true;
+        masterToggle.indeterminate = false;
+    } else {
+        masterToggle.checked = false;
+        masterToggle.indeterminate = true;
     }
 }
 
@@ -238,7 +296,7 @@ async function initializeAppSystem() {
         mapBtn.addEventListener('click', (e) => {
             e.preventDefault();
             sidebarElement.classList.toggle('hidden'); 
- 
+
             setTimeout(() => {
                 map.invalidateSize({ animate: true });
             }, 300);
@@ -294,12 +352,12 @@ async function initializeAppSystem() {
                 mapLayers[categoryName].addLayer(markerInstance);
 
                 const itemImagePath = getImagePath(locationName);
+                const facilityPicturePath = getFacilityPicturePath(locationName);
                 const facilityDescription = customDescriptions[locationName] || 
                                            feature.properties.Description || 
                                            feature.properties.description || 
                                            `The ${locationName} provides specialized services and structural resources for the community.`;
 
-                // Category parameters mapped from current config execution context
                 const categoryIconClass = config.icon;
                 const categoryColor = config.color;
 
@@ -315,6 +373,9 @@ async function initializeAppSystem() {
                                 </div>
                                 <p class="popup-description">${facilityDescription}</p>
                             </div>
+                        </div>
+                        <div class="popup-facility-banner">
+                            <img src="${facilityPicturePath}" alt="${locationName} Facility View" loading="lazy" onerror="this.src='assets/img/lgu_alangalang.png';">
                         </div>
                     </div>
                 `;
@@ -345,13 +406,14 @@ async function initializeAppSystem() {
                 li.innerHTML = `<input type="checkbox" class="item-checkbox" data-cat="${categoryName}" checked> ${iconOrImg} <span>${locationName}</span>`;
                 
                 const itemCheckbox = li.querySelector('.item-checkbox');
+                const textSpan = li.querySelector('span');
                 
-                li.querySelector('span').onclick = () => {
+                textSpan.addEventListener('click', () => {
                     if (!itemCheckbox.checked) return; 
 
                     map.flyTo(coords, 18, { animate: true, duration: 1.25, easeLinearity: 0.25 });
                     setTimeout(() => markerInstance.openPopup(), 1200);
-                };
+                });
                 
                 itemCheckbox.addEventListener('change', (e) => {
                     if (e.target.checked) {
@@ -385,23 +447,16 @@ async function initializeAppSystem() {
         clearSearchBtn.classList.add('hidden');
         
         const items = document.querySelectorAll('.nested-item');
-        const legendUI = document.getElementById('map-ui-legend');
-
         items.forEach(item => {
             item.style.display = 'flex';
             const parentBlock = item.closest('.layer-category-block');
             if (parentBlock) parentBlock.style.display = 'block';
         });
-
-        if (legendUI) {
-            legendUI.classList.add('hidden');
-        }
     }
 
     searchInput.addEventListener('input', (e) => {
-        const term = e.target.value.toLowerCase();
+        const term = e.target.value.toLowerCase().trim();
         const items = document.querySelectorAll('.nested-item');
-        const legendUI = document.getElementById('map-ui-legend');
 
         if (term.length > 0) {
             clearSearchBtn.classList.remove('hidden');
@@ -414,13 +469,11 @@ async function initializeAppSystem() {
             item.style.display = text.includes(term) ? 'flex' : 'none';
             
             const parentBlock = item.closest('.layer-category-block');
-            const visibleChildren = parentBlock.querySelectorAll('.nested-item[style="display: flex;"]');
-            parentBlock.style.display = (visibleChildren.length > 0 || term === "") ? 'block' : 'none';
+            if (parentBlock) {
+                const visibleChildren = parentBlock.querySelectorAll('.nested-item[style="display: flex;"]');
+                parentBlock.style.display = (visibleChildren.length > 0 || term === "") ? 'block' : 'none';
+            }
         });
-
-        if (legendUI) {
-            legendUI.classList.toggle('hidden', term !== "");
-        }
     });
 
     if (clearSearchBtn) {
