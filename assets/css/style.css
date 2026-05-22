@@ -778,3 +778,23 @@ body, html {
 .clear-icon.hidden {
     display: none !important;
 }
+
+/* Popup Category Badge Styling */
+.popup-meta-category {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+    margin-bottom: 6px;
+    font-size: 0.60rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.popup-category-icon {
+    font-size: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
